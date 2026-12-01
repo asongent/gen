@@ -90,7 +90,7 @@ data:
   KEYCLOAK_PRODUCTION: "true"
   KC_LOG_LEVEL: "INFO"
   KC_LOG_CONSOLE_OUTPUT: "default"
-  # KC_BOOTSTRAP_ADMIN_USERNAME: ""
+  #KC_BOOTSTRAP_ADMIN_USERNAME: "/opt/bitnami/keycloak/secrets/username"
   KC_BOOTSTRAP_ADMIN_PASSWORD_FILE: /opt/bitnami/keycloak/secrets/password
   KC_HTTP_PORT: "8080"
   KC_HTTP_MANAGEMENT_PORT: "9000"
@@ -106,8 +106,8 @@ data:
   KC_HTTPS_TRUST_STORE_FILE: "/opt/bitnami/keycloak/certs/keycloak.truststore.jks"
   KC_CACHE: "ispn"
   KC_CACHE_STACK: "jdbc-ping"
-  KC_CACHE_CONFIG_FILE: "cache-ispn.xml"
-  JAVA_OPTS_APPEND: "-Djgroups.dns.query=keycloak-headless.keycloak.svc.cluster.local"
+# KC_CACHE_CONFIG_FILE: "cache-ispn.xml"
+# JAVA_OPTS_APPEND: "-Djgroups.dns.query=keycloak-headless.keycloak.svc.cluster.local"
   KC_HTTP_RELATIVE_PATH: "/auth"
   KC_SPI_ADMIN_REALM: "master"
 ---
