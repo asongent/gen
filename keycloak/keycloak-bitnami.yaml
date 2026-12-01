@@ -392,14 +392,30 @@ spec:
               protocol: TCP
             - name: discovery
               containerPort: 7800
-          livenessProbe:
-            failureThreshold: 3
-            initialDelaySeconds: 120
-            periodSeconds: 1
-            successThreshold: 1
-            timeoutSeconds: 5
+          startupProbe:
             tcpSocket:
               port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+            successThreshold: 1
+
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+            successThreshold: 1
+
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+            successThreshold: 1
           volumeMounts:
             - name: jks-certs
               mountPath: /opt/bitnami/keycloak/jks-certs/keycloak.keystore.jks
