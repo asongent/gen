@@ -290,14 +290,14 @@ spec:
             seccompProfile:
               type: RuntimeDefault
           resources:
-            limits:
-              cpu: 500m
-              ephemeral-storage: 2Gi
-              memory: "2048Mi"
             requests:
               cpu: 500m
-              ephemeral-storage: 50Mi
               memory: 1024Mi
+              ephemeral-storage: 50Mi
+            limits:
+              cpu: "2"
+              memory: "2048Mi"
+              ephemeral-storage: 50Mi
           command:
             - /bin/bash
           args:
