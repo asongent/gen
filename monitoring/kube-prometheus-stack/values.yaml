@@ -1456,6 +1456,7 @@ grafana:
       provider:
         allowUiUpdates: false
         enableNewTablePanelSyntax: true
+        foldersFromFilesStructure: false
     datasources:
       enabled: true
       defaultDatasourceEnabled: true
