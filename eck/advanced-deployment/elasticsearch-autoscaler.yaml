@@ -1,0 +1,58 @@
+# Elasticsearch data-tier autoscaling
+# Requires an Enterprise or Enterprise trial license.
+#
+# The data NodeSet uses 10Gi PVCs. CPU, memory, and storage are fixed so
+# ECK scales out by adding data nodes rather than resizing existing PVCs.
+#
+# IMPORTANT for local/static PV storage:
+# Prepare one additional matching 10Gi PV for every additional data node
+# you want the autoscaler to be able to create. The PVs must use the same
+# storage class (if configured), access mode, and compatible node placement.
+
+apiVersion: autoscaling.k8s.elastic.co/v1alpha1
+kind: ElasticsearchAutoscaler
+metadata:
+  name: elasticsearch-autoscaler
+  namespace: eck
+spec:
+  elasticsearchRef:
+    name: elasticsearch
+
+  policies:
+    - name: data-ingest
+      roles:
+        - data
+        - ingest
+        - remote_cluster_client
+        - transform
+
+      resources:
+        nodeCount:
+          min: 3
+          max: 8
+        cpu:
+          min: 2
+          max: 8
+        memory:
+          min: 4Gi
+          max: 16Gi
+        storage:
+          min: 64Gi
+          max: 512Gi
+          
+    - name: ml
+      roles:
+        - ml
+      resources:
+        nodeCount:
+          min: 1
+          max: 9
+        cpu:
+          min: 1
+          max: 4
+        memory:
+          min: 2Gi
+          max: 8Gi
+        storage:
+          min: 1Gi
+          max: 1Gi

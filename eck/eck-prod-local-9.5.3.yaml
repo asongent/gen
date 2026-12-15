@@ -1,4 +1,4 @@
-# elastic-stack-9.5.3.yaml
+
 
 
 
@@ -23,6 +23,7 @@ spec:
       - secretName: elastic-custom-users
   secureSettings:
     - secretName: elasticsearch-oidc-secret
+    - secretName: s3-snapshot-credentials
   nodeSets:
     # MASTER NODE
     - name: master
@@ -278,7 +279,6 @@ spec:
   podTemplate:
     spec:
       nodeName: prod-node-03
-
       volumes:
         - name: kibana-logs
           persistentVolumeClaim:
@@ -288,7 +288,6 @@ spec:
         fsGroup: 1000
         runAsGroup: 1000
         runAsUser: 1000
-
       containers:
         - name: kibana
           volumeMounts:

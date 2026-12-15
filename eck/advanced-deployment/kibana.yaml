@@ -1,0 +1,51 @@
+# Kibana 9.5.3
+# Shared Kibana config and kibana-encryption-keys are managed by
+# stack-configuration-policy.yaml.
+
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: kibana
+  namespace: eck
+  labels:
+    app: elastic-stack
+spec:
+  version: "9.5.3"
+  count: 1
+  elasticsearchRef:
+    name: elasticsearch
+    namespace: eck
+
+  http:
+    tls:
+      selfSignedCertificate:
+        disabled: true
+    service:
+      spec:
+        ports:
+          - name: http
+            port: 5601
+            protocol: TCP
+            targetPort: 5601
+
+  podTemplate:
+    spec:
+      nodeName: prod-node-03
+
+      volumes:
+        - name: kibana-logs
+          persistentVolumeClaim:
+            claimName: kibana-data-pvc
+
+      serviceAccountName: kibana-sa
+
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsUser: 1000
+
+      containers:
+        - name: kibana
+          volumeMounts:
+            - name: kibana-logs
+              mountPath: /var/log/kibana

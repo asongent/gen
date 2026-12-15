@@ -7,6 +7,8 @@ RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
         bash \
         curl \
+        vim \
+        nano \
         jq \
         ca-certificates && \
     rm -rf /var/lib/apt/lists/*

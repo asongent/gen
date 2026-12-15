@@ -1,0 +1,176 @@
+# Elasticsearch 9.5.3
+# Shared OIDC configuration and elasticsearch-oidc-secret are managed by
+# stack-configuration-policy.yaml.
+
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: elasticsearch
+  namespace: eck
+  labels:
+    app: elastic-stack
+spec:
+  version: "9.5.3"
+  # volumeClaimDeletePolicy: DeleteOnScaledownOnly
+  auth:
+    fileRealm:
+      - secretName: elastic-custom-users
+  nodeSets:
+    # MASTER NODE
+    - name: master
+      count: 1
+      config:
+        node.roles: ["master", "remote_cluster_client"]
+        node.store.allow_mmap: true
+        xpack.ml.enabled: false
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            storageClassName: elastic-storage
+            resources:
+              requests:
+                storage: 10Gi
+      podTemplate:
+        metadata:
+          annotations:
+            prometheus.istio.io/merge-metrics: "false"
+            traffic.sidecar.istio.io/includeInboundPorts: "*"
+            traffic.sidecar.istio.io/excludeInboundPorts: "9300"
+            traffic.sidecar.istio.io/excludeOutboundPorts: "9300"
+        spec:
+          volumes:
+            - name: elasticsearch-plugins
+              emptyDir: {}
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: reserved
+                        operator: In
+                        values:
+                          - elastic-master
+          securityContext:
+            fsGroup: 1000
+            runAsGroup: 1000
+            runAsUser: 1000
+          serviceAccountName: elasticsearch-sa
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch analysis-icu
+              volumeMounts:
+                - name: elasticsearch-plugins
+                  mountPath: /usr/share/elasticsearch/plugins
+          containers:
+            - name: elasticsearch
+              volumeMounts:
+                - name: elasticsearch-plugins
+                  mountPath: /usr/share/elasticsearch/plugins
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1500m -Xmx1500m"
+              resources:
+                requests:
+                  cpu: "4"
+                  memory: 4Gi
+                limits:
+                  cpu: "4"
+                  memory: 4Gi
+              securityContext:
+                capabilities:
+                  drop:
+                    - ALL
+
+    # DATA NODE
+    - name: data
+      count: 1
+      config:
+        node.roles: ["data", "ingest", "ml", "transform", "remote_cluster_client"]
+        node.store.allow_mmap: true
+        xpack.ml.enabled: false
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            storageClassName: elastic-storage
+            resources:
+              requests:
+                storage: 25Gi
+      podTemplate:
+        metadata:
+          annotations:
+            prometheus.istio.io/merge-metrics: "false"
+            traffic.sidecar.istio.io/includeInboundPorts: "*"
+            traffic.sidecar.istio.io/excludeInboundPorts: "9300"
+            traffic.sidecar.istio.io/excludeOutboundPorts: "9300"
+        spec:
+          volumes:
+            - name: elasticsearch-plugins
+              emptyDir: {}
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: reserved
+                        operator: In
+                        values:
+                          - elastic-master
+          securityContext:
+            fsGroup: 1000
+            runAsGroup: 1000
+            runAsUser: 1000
+          serviceAccountName: elasticsearch-sa
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch analysis-icu
+              volumeMounts:
+                - name: elasticsearch-plugins
+                  mountPath: /usr/share/elasticsearch/plugins
+          containers:
+            - name: elasticsearch
+              volumeMounts:
+                - name: elasticsearch-plugins
+                  mountPath: /usr/share/elasticsearch/plugins
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1500m -Xmx1500m"
+              resources:
+                requests:
+                  cpu: "4"
+                  memory: 4Gi
+                limits:
+                  cpu: "4"
+                  memory: 4Gi
+              securityContext:
+                capabilities:
+                  drop:
+                    - ALL
+  http:
+    tls:
+      certificate:
+        secretName: elast-tls-certs
+    service:
+      spec:
+        ports:
+          - name: https
+            port: 443
+            protocol: TCP
+            targetPort: 9200
+          - name: http
+            port: 9200
+            protocol: TCP
+            targetPort: 9200
