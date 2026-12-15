@@ -72,8 +72,8 @@ diagnosticMode:
 ##
 image:
   registry: docker.io
-  repository: bitnami/cassandra
-  tag: 4.1.0-debian-11-r21
+  repository: bitnamilegacy/cassandra
+  tag: 5.0.5-debian-12-r7
   digest: ""
   ## Specify a imagePullPolicy
   ## Defaults to 'Always' if image tag is 'latest', else set to 'IfNotPresent'

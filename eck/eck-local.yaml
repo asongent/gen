@@ -22,7 +22,7 @@ metadata:
   name: elasticsearch
   namespace: eck
 spec:
-  version:  9.2.3
+  version:  9.5.3
   auth:
     fileRealm:
       - secretName:  elastic-custom-users
@@ -193,7 +193,7 @@ metadata:
   name: kibana
   namespace: eck
 spec:
-  version: '9.2.3'
+  version: '9.5.3'
   count: 1
   elasticsearchRef:
     name: elasticsearch
@@ -209,6 +209,13 @@ spec:
     server.publicBaseUrl: "https://kibana.fredgentech.com"
     xpack.security.audit.enabled: true
     xpack.fleet.enabled: true
+    xpack.security.authc.providers:
+       basic.basic1:
+        order: 1
+        description: "For NewGenTech Users Only"
+        icon: "https://static-web-buc.s3.amazonaws.com/img/kibana_login_logo.png" 
+    xpack.security.session.idleTimeout: "1h"
+    xpack.security.session.lifespan: "8h"
     xpack.security.audit.appender:
       type: file
       fileName: /var/log/kibana/audit.log

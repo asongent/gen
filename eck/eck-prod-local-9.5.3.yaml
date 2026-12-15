@@ -1,0 +1,296 @@
+# elastic-stack-9.5.3.yaml
+
+
+
+#read -rsp "Enter elastic-kibana Client Secret: " CLIENT_SECRET
+#echo
+#kubectl -n eck create secret generic elasticsearch-oidc-secret \
+#  --from-literal='xpack.security.authc.realms.oidc.oidc1.rp.client_secret'="$CLIENT_SECRET" \
+#  --dry-run=client -o yaml | kubectl apply -f -
+#unset CLIENT_SECRET
+
+
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: elasticsearch
+  namespace: eck
+spec:
+  version: "9.5.3"
+  #volumeClaimDeletePolicy: DeleteOnScaledownOnly
+  auth:
+    fileRealm:
+      - secretName: elastic-custom-users
+  secureSettings:
+    - secretName: elasticsearch-oidc-secret
+  nodeSets:
+    # MASTER NODE
+    - name: master
+      count: 1
+      config:
+        node.roles: ["master", "remote_cluster_client"]
+        node.store.allow_mmap: true
+        xpack.ml.enabled: false
+        xpack.security.authc.token.enabled: true
+
+        xpack.security.authc.realms.oidc.oidc1:
+          order: 2
+          rp.client_id: "elastic-kibana"
+          rp.response_type: code
+          rp.client_auth_method: client_secret_basic
+          rp.redirect_uri: "https://kibana.fredgentech.com/api/security/oidc/callback"
+          rp.requested_scopes: ["openid", "profile", "email", "groups"]
+
+          op.issuer: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies"
+          op.authorization_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
+          op.token_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
+          op.userinfo_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
+          op.jwkset_path: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
+          op.endsession_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
+          
+          rp.post_logout_redirect_uri: "https://kibana.fredgentech.com/security/logged_out"
+          rp.signature_algorithm: RS256
+          claims.principal: sub
+          claims.name: preferred_username
+          claims.groups: groups
+          ssl.verification_mode: none
+
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            #storageClassName: elastic-storage
+            resources:
+              requests:
+                storage: 10Gi
+
+      podTemplate:
+        metadata:
+          annotations:
+            prometheus.istio.io/merge-metrics: "false"
+            traffic.sidecar.istio.io/includeInboundPorts: "*"
+            traffic.sidecar.istio.io/excludeInboundPorts: "9300"
+            traffic.sidecar.istio.io/excludeOutboundPorts: "9300"
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: reserved
+                        operator: In
+                        values:
+                          - elastic-master
+
+          securityContext:
+            fsGroup: 1000
+            runAsGroup: 1000
+            runAsUser: 1000
+
+          serviceAccountName: elasticsearch-sa
+
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch analysis-icu
+
+          containers:
+            - name: elasticsearch
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1500m -Xmx1500m"
+              resources:
+                requests:
+                  cpu: "4"
+                  memory: 4Gi
+                limits:
+                  cpu: "4"
+                  memory: 4Gi
+              securityContext:
+                capabilities:
+                  drop:
+                    - ALL
+
+    # DATA NODE
+    - name: data
+      count: 1
+      config:
+        node.roles: ["data", "ingest", "remote_cluster_client"]
+        node.store.allow_mmap: true
+        xpack.ml.enabled: false
+        xpack.security.authc.token.enabled: true
+
+        xpack.security.authc.realms.oidc.oidc1:
+          order: 2
+          rp.client_id: "elastic-kibana"
+          rp.response_type: code
+          rp.client_auth_method: client_secret_basic
+          rp.redirect_uri: "https://kibana.fredgentech.com/api/security/oidc/callback"
+          rp.requested_scopes: ["openid", "profile", "email", "groups"]
+
+          op.issuer: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies"
+          op.authorization_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
+          op.token_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
+          op.userinfo_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
+          op.jwkset_path: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
+          op.endsession_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
+
+          rp.post_logout_redirect_uri: "https://kibana.fredgentech.com/security/logged_out"
+          rp.signature_algorithm: RS256
+          claims.principal: sub
+          claims.name: preferred_username
+          claims.groups: groups
+          ssl.verification_mode: none
+
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            #storageClassName: elastic-storage
+            resources:
+              requests:
+                storage: 10Gi
+
+      podTemplate:
+        metadata:
+          annotations:
+            prometheus.istio.io/merge-metrics: "false"
+            traffic.sidecar.istio.io/includeInboundPorts: "*"
+            traffic.sidecar.istio.io/excludeInboundPorts: "9300"
+            traffic.sidecar.istio.io/excludeOutboundPorts: "9300"
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: reserved
+                        operator: In
+                        values:
+                          - elastic-master
+          securityContext:
+            fsGroup: 1000
+            runAsGroup: 1000
+            runAsUser: 1000
+          serviceAccountName: elasticsearch-sa
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch analysis-icu
+          containers:
+            - name: elasticsearch
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1500m -Xmx1500m"
+              resources:
+                requests:
+                  cpu: "4"
+                  memory: 4Gi
+                limits:
+                  cpu: "4"
+                  memory: 4Gi
+              securityContext:
+                capabilities:
+                  drop:
+                    - ALL
+
+  http:
+    tls:
+      certificate:
+        secretName: elast-tls-certs
+    service:
+      spec:
+        ports:
+          - name: https
+            port: 443
+            protocol: TCP
+            targetPort: 9200
+          - name: http
+            port: 9200
+            protocol: TCP
+            targetPort: 9200
+
+---
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: kibana
+  namespace: eck
+spec:
+  version: "9.5.3"
+  count: 1
+  elasticsearchRef:
+    name: elasticsearch
+    namespace: eck
+  secureSettings:
+    - secretName: kibana-encryption-keys
+  config:
+    server.publicBaseUrl: "https://kibana.fredgentech.com"
+    xpack.security.loginAssistanceMessage: |
+      **WARNING:**
+      **For Authorized Use Only!**
+      **You are currently attempting to access New Gen Tech system.**
+      **Unauthorized access is prohibited. User activity may be monitored and recorded.**
+    xpack.security.audit.enabled: true
+    xpack.fleet.enabled: true
+    xpack.security.authc.providers:
+      oidc.oidc1:
+        order: 0
+        realm: oidc1
+        description: "New Generation Technologies"
+        icon: "https://static-web-buc.s3.amazonaws.com/img/kibana_login_logo.png"
+        hint: "End users log in"
+      basic.basic1:
+        order: 1
+        description: "For Admin Users Only"
+        icon: "https://static-web-buc.s3.amazonaws.com/img/kibana_login_logo.png"
+        hint: "Enter Username and Password" 
+    xpack.security.session.idleTimeout: "1h"
+    xpack.security.session.lifespan: "8h"
+    xpack.security.audit.appender:
+      type: file
+      fileName: /var/log/kibana/audit.log
+      layout:
+        type: json
+
+  http:
+    tls:
+      selfSignedCertificate:
+        disabled: true
+    service:
+      spec:
+        ports:
+          - name: http
+            port: 5601
+            protocol: TCP
+            targetPort: 5601
+
+  podTemplate:
+    spec:
+      nodeName: prod-node-03
+
+      volumes:
+        - name: kibana-logs
+          persistentVolumeClaim:
+            claimName: kibana-data-pvc
+      serviceAccountName: kibana-sa
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsUser: 1000
+
+      containers:
+        - name: kibana
+          volumeMounts:
+            - name: kibana-logs
+              mountPath: /var/log/kibana

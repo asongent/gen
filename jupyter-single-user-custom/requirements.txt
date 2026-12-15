@@ -1,0 +1,9 @@
+requests
+urllib3
+boto3
+elasticsearch
+jupyterlab
+pandas
+numpy
+requests
+matplotlib

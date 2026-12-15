@@ -10,6 +10,13 @@ WORKDIR /home/jovyan
 # Install Python dependencies
 COPY requirements.txt .
 USER root
+RUN apt-get update -y && \
+    apt-get install -y --no-install-recommends \
+        bash \
+        curl \
+        jq \
+        ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
 # RUN /bin/sh -c apt-get update
 RUN pip install --no-cache-dir -r requirements.txt
 USER jovyan

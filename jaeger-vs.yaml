@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  labels:
+  name: jaeger-vs
+  namespace: tracing
+spec:
+  gateways:
+  - istio-system/public-gateway
+  hosts:
+  - 'tracing.fredgentech.com'
+  http:
+  - retries:
+      attempts: 3
+      perTryTimeout: 2s
+    match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: jaeger
+        port:
+          number: 16686
