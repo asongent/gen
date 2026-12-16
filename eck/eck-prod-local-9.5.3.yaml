@@ -229,7 +229,7 @@ metadata:
   namespace: eck
 spec:
   version: "9.5.3"
-  count: 1
+  count: 2
   elasticsearchRef:
     name: elasticsearch
     namespace: eck
@@ -238,25 +238,25 @@ spec:
   config:
     server.publicBaseUrl: "https://kibana.fredgentech.com"
     xpack.security.loginAssistanceMessage: |
-      **WARNING:**
-      **For Authorized Use Only!**
+      ⚠️**WARNING:**
+      **For authorized users only!**
       **You are currently attempting to access New Gen Tech system.**
-      **Unauthorized access is prohibited. User activity may be monitored and recorded.**
+      **Unauthorized access is prohibited. Authorized users' activities may be monitored and recorded.**
     xpack.security.audit.enabled: true
     xpack.fleet.enabled: true
     xpack.security.authc.providers:
       oidc.oidc1:
         order: 0
         realm: oidc1
-        description: "New Generation Technologies"
-        icon: "https://static-web-buc.s3.amazonaws.com/img/kibana_login_logo.png"
-        hint: "End users log in"
+        description: "NGT system"
+        icon: "https://static-web-buc.s3.amazonaws.com/img/elastic-logo.png"
+        hint: "End users login"
       basic.basic1:
         order: 1
-        description: "For Admin Users Only"
+        description: "Admin Users Only"
         icon: "https://static-web-buc.s3.amazonaws.com/img/kibana_login_logo.png"
-        hint: "Enter Username and Password" 
-    xpack.security.session.idleTimeout: "1h"
+        hint: "Enter username and password" 
+    xpack.security.session.idleTimeout: "15m"
     xpack.security.session.lifespan: "8h"
     xpack.security.audit.appender:
       type: file
