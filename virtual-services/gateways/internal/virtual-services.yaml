@@ -81,7 +81,7 @@ spec:
   gateways:
   - istio-system/internal-gateway
   hosts:
-  - 'keycloak.fredgentech.com'
+  - 'keycloak.stack.fredgentech.com'
   http:
   - retries:
       attempts: 3
