@@ -195,3 +195,53 @@ spec:
   trafficPolicy:
     tls:
       mode: SIMPLE
+      
+##This config is for user management 
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  labels:
+  name: keycloak
+  namespace: keycloak
+spec:
+  gateways:
+  - istio-system/public-gateway
+  hosts:
+  - 'keycloak.fredgentech.com'
+  http:
+  - retries:
+      attempts: 3
+      perTryTimeout: 2s
+    match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: keycloak #.usermanagement.svc.cluster.local
+        port:
+          number: 80
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  labels:
+  name: spark-vs
+  namespace: spark
+spec:
+  gateways:
+  - istio-system/internal-gateway
+  hosts:
+  - 'spark.stack.fredgentech.com'
+  http:
+  - retries:
+      attempts: 3
+      perTryTimeout: 2s
+    match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: spark-master-svc
+        port:
+          number: 80

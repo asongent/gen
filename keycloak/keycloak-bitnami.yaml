@@ -344,7 +344,7 @@ spec:
             - name: KC_THEME_CACHE_THEMES
               value: "false"
             - name: KC_HOSTNAME
-              value: keycloak.stack.fredgentech.com
+              value: keycloak.fredgentech.com
             # - name: KC_PROXY
             #   value: edge
             - name: KC_HTTPS_TRUST_STORE_FILE

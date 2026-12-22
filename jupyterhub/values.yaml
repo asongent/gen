@@ -47,10 +47,10 @@ hub:
       client_id: hub
       client_secret: hxDFmLggcxP75xLCvJNi98zImJ71s3ii
       login_service: oidc
-      authorize_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth
+      authorize_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth
       oauth_callback_url: https://hub.fredgentech.com/hub/oauth_callback
-      token_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token
-      userdata_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo
+      token_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token
+      userdata_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo
       username_claim: preferred_username
       # userdata_params:
       #   state: state
