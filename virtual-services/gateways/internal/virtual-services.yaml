@@ -113,7 +113,32 @@ spec:
           port:
             number: 80
 
-
+---
+##This config is for user management 
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  labels:
+  name: keycloak
+  namespace: keycloak
+spec:
+  gateways:
+  - istio-system/internal-gateway
+  hosts:
+  - 'keycloak.stack.fredgentech.com'
+  http:
+  - retries:
+      attempts: 3
+      perTryTimeout: 2s
+    match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: keycloak #.usermanagement.svc.cluster.local
+        port:
+          number: 80
 ---
 apiVersion: networking.istio.io/v1
 kind: VirtualService

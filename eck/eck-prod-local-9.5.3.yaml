@@ -42,12 +42,12 @@ spec:
           rp.redirect_uri: "https://kibana.fredgentech.com/api/security/oidc/callback"
           rp.requested_scopes: ["openid", "profile", "email", "groups"]
 
-          op.issuer: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies"
-          op.authorization_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
-          op.token_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
-          op.userinfo_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
-          op.jwkset_path: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
-          op.endsession_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
+          op.issuer: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies"
+          op.authorization_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
+          op.token_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
+          op.userinfo_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
+          op.jwkset_path: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
+          op.endsession_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
           
           rp.post_logout_redirect_uri: "https://kibana.fredgentech.com/security/logged_out"
           rp.signature_algorithm: RS256
@@ -134,12 +134,12 @@ spec:
           rp.redirect_uri: "https://kibana.fredgentech.com/api/security/oidc/callback"
           rp.requested_scopes: ["openid", "profile", "email", "groups"]
 
-          op.issuer: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies"
-          op.authorization_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
-          op.token_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
-          op.userinfo_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
-          op.jwkset_path: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
-          op.endsession_endpoint: "https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
+          op.issuer: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies"
+          op.authorization_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth"
+          op.token_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token"
+          op.userinfo_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo"
+          op.jwkset_path: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/certs"
+          op.endsession_endpoint: "https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout"
 
           rp.post_logout_redirect_uri: "https://kibana.fredgentech.com/security/logged_out"
           rp.signature_algorithm: RS256
