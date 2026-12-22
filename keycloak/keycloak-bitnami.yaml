@@ -106,7 +106,7 @@ data:
   KC_HTTPS_TRUST_STORE_FILE: "/opt/bitnami/keycloak/certs/keycloak.truststore.jks"
   KC_CACHE: "ispn"
   KC_CACHE_STACK: "jdbc-ping"
-# KC_CACHE_CONFIG_FILE: "cache-ispn.xml"
+  KC_CACHE_CONFIG_FILE: "cache-ispn.xml"
 # JAVA_OPTS_APPEND: "-Djgroups.dns.query=keycloak-headless.keycloak.svc.cluster.local"
   KC_HTTP_RELATIVE_PATH: "/auth"
   KC_SPI_ADMIN_REALM: "master"
