@@ -1259,10 +1259,10 @@ grafana:
       groups_attribute_path: groups
       client_secret: $__env{GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET} 
       scopes: email profile offline_access roles    
-      auth_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth
-      token_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token
-      api_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo
-      # signout_redirect_url: https://keycloak.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout
+      auth_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/auth
+      token_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/token
+      api_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/userinfo
+      # signout_redirect_url: https://keycloak.stack.fredgentech.com/auth/realms/New%20Generation%20Technologies/protocol/openid-connect/logout
       allow_sign_up: true
       allow_assign_grafana_admin: true
       role_attribute_strict: true

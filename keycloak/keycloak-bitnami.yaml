@@ -94,7 +94,6 @@ data:
   KC_BOOTSTRAP_ADMIN_PASSWORD_FILE: /opt/bitnami/keycloak/secrets/password
   KC_HTTP_PORT: "8080"
   KC_HTTP_MANAGEMENT_PORT: "9000"
-  KC_HOSTNAME: "https://keycloak.fredgentech.com"
   KC_HTTP_ENABLED: "true"
   KC_PROXY_HEADERS: "xforwarded"
   KC_METRICS_ENABLED: "true"
@@ -344,8 +343,8 @@ spec:
               value: "0"
             - name: KC_THEME_CACHE_THEMES
               value: "false"
-            #- name: KC_HOSTNAME
-            #  value: keycloak.fredgentech.com
+            - name: KC_HOSTNAME
+              value: keycloak.stack.fredgentech.com
             # - name: KC_PROXY
             #   value: edge
             - name: KC_HTTPS_TRUST_STORE_FILE

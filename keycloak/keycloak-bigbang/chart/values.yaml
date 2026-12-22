@@ -131,7 +131,7 @@ extraEnv: |
   - name: KC_THEME_CACHE_THEMES
     value: "false"
   - name: KC_HOSTNAME
-    value: keycloak.fredgentech.com
+    value: keycloak.stack.fredgentech.com
   - name: KC_HOSTNAME_STRICT
     value: "true"
   - name: KC_HTTPS_CERTIFICATE_FILE
