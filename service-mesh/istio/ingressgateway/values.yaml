@@ -41,7 +41,7 @@ _internal_defaults_do_not_set:
 
   service:
     # Type of service. Set to "None" to disable the service entirely
-    type: LoadBalancer
+    type: ClusterIP #LoadBalancer
     # Set to a specific ClusterIP, or "" for automatic assignment
     clusterIP: ""
     # Additional labels to add to the service selector
