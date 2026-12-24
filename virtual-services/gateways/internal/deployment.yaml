@@ -8,8 +8,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: ingressgateway-internal
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.30.7
-    helm.sh/chart: gateway-1.30.7
+    app.kubernetes.io/version: 1.32.2
+    helm.sh/chart: gateway-1.32.2
     istio: ingressgateway-internal
     istio.io/dataplane-mode: none
   name: ingressgateway-internal
@@ -33,8 +33,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: ingressgateway-internal
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.30.7
-        helm.sh/chart: gateway-1.30.7
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: gateway-1.32.2
         istio: ingressgateway-internal
         istio.io/dataplane-mode: none
         sidecar.istio.io/inject: 'true'
