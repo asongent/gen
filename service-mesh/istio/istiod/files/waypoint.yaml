@@ -181,11 +181,6 @@ spec:
             resourceFieldRef:
               resource: limits.memory
               divisor: "1"
-        - name: GOMAXPROCS
-          valueFrom:
-            resourceFieldRef:
-              resource: limits.cpu
-              divisor: "1"
         - name: ISTIO_META_CLUSTER_ID
           value: "{{ valueOrDefault .Values.global.multiCluster.clusterName `Kubernetes` }}"
         {{- $network := valueOrDefault (index .InfrastructureLabels `topology.istio.io/network`) .Values.global.network }}
@@ -259,6 +254,8 @@ spec:
           name: workload-socket
         - mountPath: /var/run/secrets/istio
           name: istiod-ca-cert
+        - mountPath: /var/run/secrets/istio/crl
+          name: istio-ca-crl
         - mountPath: /var/lib/istio/data
           name: istio-data
         - mountPath: /etc/istio/proxy
@@ -268,7 +265,7 @@ spec:
         - mountPath: /etc/istio/pod
           name: istio-podinfo
       volumes:
-      - emptyDir: {}
+      - emptyDir:
         name: workload-socket
       - emptyDir:
           medium: Memory
@@ -307,6 +304,10 @@ spec:
         configMap:
           name: {{ .Values.global.trustBundleName | default "istio-ca-root-cert" }}
       {{- end }}
+      - name: istio-ca-crl
+        configMap:
+          name: {{ (.Values.pilot).crlConfigMapName | default "istio-ca-crl" }}
+          optional: true
       {{- if .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- range .Values.global.imagePullSecrets }}

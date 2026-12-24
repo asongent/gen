@@ -110,14 +110,13 @@ spec:
         resourceFieldRef:
           resource: limits.memory
           divisor: "1"
-    - name: GOMAXPROCS
-      valueFrom:
-        resourceFieldRef:
-          resource: limits.cpu
-          divisor: "1"
     {{- if .CompliancePolicy }}
     - name: COMPLIANCE_POLICY
       value: "{{ .CompliancePolicy }}"
+    {{- if eq .CompliancePolicy "fips-140-3" }}
+    - name: GODEBUG
+      value: "fips140=only"
+    {{- end }}
     {{- end }}
     - name: ISTIO_META_APP_CONTAINERS
       value: "{{ $containers | join "," }}"
@@ -185,6 +184,8 @@ spec:
     {{- if eq .Values.global.pilotCertProvider "istiod" }}
     - mountPath: /var/run/secrets/istio
       name: istiod-ca-cert
+    - mountPath: /var/run/secrets/istio/crl
+      name: istio-ca-crl
     {{- end }}
     - mountPath: /var/lib/istio/data
       name: istio-data
@@ -258,6 +259,10 @@ spec:
       name: {{ .Values.global.trustBundleName | default "istio-ca-root-cert" }}
   {{- end }}
   {{- end }}
+  - name: istio-ca-crl
+    configMap:
+      name: {{ .Values.pilot.crlConfigMapName | default "istio-ca-crl" }}
+      optional: true
   {{- if .Values.global.mountMtlsCerts }}
   # Use the key and cert mounted to /etc/certs/ for the in-cluster mTLS communications.
   - name: istio-certs
