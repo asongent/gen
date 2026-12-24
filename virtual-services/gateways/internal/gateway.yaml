@@ -11,13 +11,13 @@ metadata:
   name: internal-gateway
   namespace: istio-system
   labels:
-    app.kubernetes.io/instance: ingressgateway
-    #app: ingressgateway
-    istio: ingressgateway
-    app: istio-ingressgateway
+    app.kubernetes.io/instance: ingressgateway-internal
+    istio: ingressgateway-internal
+    app: istio-ingressgateway-internal
 spec:
   selector:
-    istio: ingressgateway
+    istio: ingressgateway-internal
+    app: ingressgateway-internal
   servers:
   - hosts:
     - '*.stack.fredgentech.com'
@@ -42,14 +42,12 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: ingressgateway
+    app: ingressgateway-internal
     app.kubernetes.io/instance: ingressgateway
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: ingressgateway
+    app.kubernetes.io/name: ingressgateway-internal  
     app.kubernetes.io/part-of: istio
-    app.kubernetes.io/version: 1.28.2
-    helm.sh/chart: gateway-1.28.2
-    istio: ingressgateway
+    istio: ingressgateway-internal
     istio.io/dataplane-mode: none
   name: ingressgateway-internal
   namespace: istio-system
@@ -68,8 +66,8 @@ spec:
     protocol: TCP
     targetPort: 443
   selector:
-    app: ingressgateway
-    istio: ingressgateway
+    app: ingressgateway-internal
+    istio: ingressgateway-internal
   type: LoadBalancer
 status:
   loadBalancer: {}
