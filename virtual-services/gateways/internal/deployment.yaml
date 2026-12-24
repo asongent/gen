@@ -1,11 +1,15 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  annotations: {}
   labels:
     app: ingressgateway-internal
-    app.kubernetes.io/instance: ingressgateway-internal
+    app.kubernetes.io/instance: ingressgateway-internal   
+    app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: ingressgateway-internal
     app.kubernetes.io/part-of: istio
+    app.kubernetes.io/version: 1.30.7
+    helm.sh/chart: gateway-1.30.7
     istio: ingressgateway-internal
     istio.io/dataplane-mode: none
   name: ingressgateway-internal
@@ -21,15 +25,17 @@ spec:
         inject.istio.io/templates: gateway
         prometheus.io/path: /stats/prometheus
         prometheus.io/port: '15020'
-        app.kubernetes.io/part-of: istio
         prometheus.io/scrape: 'true'
         sidecar.istio.io/inject: 'true'
       labels:
         app: ingressgateway-internal
-        app.kubernetes.io/instance: ingressgateway-internal
+        app.kubernetes.io/instance: ingressgateway-internal   
+        app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: ingressgateway-internal
-        istio: ingressgateway-internal
         app.kubernetes.io/part-of: istio
+        app.kubernetes.io/version: 1.30.7
+        helm.sh/chart: gateway-1.30.7
+        istio: ingressgateway-internal
         istio.io/dataplane-mode: none
         sidecar.istio.io/inject: 'true'
     spec:
