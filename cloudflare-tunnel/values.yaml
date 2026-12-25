@@ -23,7 +23,7 @@ cloudflare:
     - hostname: "*.fredgentech.com"
       service: https://192.168.1.73:443
       originRequest:
-        originServerName: admin.fredgentech.com
+        originServerName: argocd.fredgentech.com
 
   # - hostname: grafana.stack.fredgentech.com
   #   service:  http://ingressgateway.istio-system.svc.cluster.local:80
