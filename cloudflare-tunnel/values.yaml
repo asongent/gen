@@ -17,13 +17,14 @@ cloudflare:
   # https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress
   ingress: 
   # - hostname: "florex.fredgentech.com"
-  #   service: "http://nginx-ingress-controller.nginx-ingress.svc.cluster.local:"
-  #  - hostname: "*.fredgentech.com"
-  #    service:  http://ingressgateway.istio-system.svc.cluster.local:80
+  #    service: "http://nginx-ingress-controller.nginx-ingress.svc.cluster.local:"
     - hostname: "*.fredgentech.com"
-      service: https://192.168.1.73:443
-      originRequest:
-        originServerName: argocd.fredgentech.com
+      service:  http://ingressgateway.istio-system.svc.cluster.local:80
+      
+  #  - hostname: "*.fredgentech.com"
+  #    service: https://192.168.1.73:443
+  #    originRequest:
+  #      originServerName: argocd.fredgentech.com
 
   # - hostname: grafana.stack.fredgentech.com
   #   service:  http://ingressgateway.istio-system.svc.cluster.local:80
