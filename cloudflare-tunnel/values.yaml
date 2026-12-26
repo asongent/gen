@@ -18,7 +18,7 @@ cloudflare:
   ingress: 
   # - hostname: "florex.fredgentech.com"
   #    service: "http://nginx-ingress-controller.nginx-ingress.svc.cluster.local:"
-    - hostname: "*.fredgentech.com"
+    - hostname: "api.fredgentech.com"
       service:  http://ingressgateway.istio-system.svc.cluster.local:80
       
     - hostname: "*.fredgentech.com"
