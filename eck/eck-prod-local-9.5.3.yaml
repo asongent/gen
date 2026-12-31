@@ -119,7 +119,7 @@ spec:
 
     # DATA NODE
     - name: data
-      count: 1
+      count: 2
       config:
         node.roles: ["data", "ingest", "remote_cluster_client"]
         node.store.allow_mmap: true

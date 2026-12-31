@@ -303,8 +303,7 @@ spec:
           args:
             - -ec
             - |
-              . /opt/bitnami/scripts/liblog.sh
-        
+              . /opt/bitnami/scripts/liblog.sh       
               info "Copying writable dirs to empty dir"
               # In order to not break the application functionality we need to make some
               # directories writable, so we need to copy it to an empty dir volume
@@ -400,7 +399,6 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 60
             successThreshold: 1
-
           livenessProbe:
             tcpSocket:
               port: http
@@ -408,7 +406,6 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
             successThreshold: 1
-
           readinessProbe:
             tcpSocket:
               port: http
